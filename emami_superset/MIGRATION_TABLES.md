@@ -2,6 +2,8 @@
 
 The Gold report models are scoped to visit dates from 2026-01-01 through the current date.
 
+Gold report month fields use `visit_month` as `YYYY-MM` text (for example `2026-01`) and `month_label` as the short English month name (for example `Jan`).
+
 ## Already present in `Emami_OneApp_Migration`
 
 - `T_StoreCoverage`

@@ -1,7 +1,6 @@
 {{ config(
     materialized='table',
     engine='MergeTree()',
-    partition_by='toYYYYMM(visit_month)',
     order_by='(visit_month, store_id, sos_definition_id)'
 ) }}
 
@@ -10,7 +9,7 @@ WITH store_month_aggregate AS (
         store_id,
         sos_definition_id,
         sos_definition_name,
-        toStartOfMonth(visit_date) AS visit_month,
+        toStartOfMonth(visit_date) AS month_start,
         sum(product_facing) AS monthly_product_facing,
         sum(shelf_facing) AS monthly_shelf_facing,
         count(achieved_sos) AS measured_visits,
@@ -22,7 +21,7 @@ WITH store_month_aggregate AS (
         store_id,
         sos_definition_id,
         sos_definition_name,
-        visit_month
+        month_start
 ),
 
 store_month_sos AS (
@@ -30,7 +29,7 @@ store_month_sos AS (
         store_id,
         sos_definition_id,
         sos_definition_name,
-        visit_month,
+        month_start,
         monthly_product_facing,
         monthly_shelf_facing,
         measured_visits,
@@ -51,17 +50,18 @@ store_month_sos AS (
 category_month_stores AS (
     SELECT
         sos_definition_id,
-        toStartOfMonth(visit_date) AS visit_month,
+        toStartOfMonth(visit_date) AS month_start,
         uniqExact(store_id) AS total_stores
     FROM {{ ref('rpt_sos_lines') }}
-    GROUP BY sos_definition_id, visit_month
+    GROUP BY sos_definition_id, month_start
 )
 
 SELECT
     m.store_id AS store_id,
     m.sos_definition_id AS sos_definition_id,
     m.sos_definition_name AS category,
-    m.visit_month AS visit_month,
+    formatDateTime(m.month_start, '%Y-%m') AS visit_month,
+    formatDateTime(m.month_start, '%b') AS month_label,
     m.actual_sos_pct AS actual_sos_pct,
     m.target_sos AS target_sos,
     m.compliance_pct AS compliance_pct,
@@ -73,4 +73,4 @@ SELECT
 FROM store_month_sos AS m
 LEFT JOIN category_month_stores AS s
        ON s.sos_definition_id = m.sos_definition_id
-      AND s.visit_month = m.visit_month
+      AND s.month_start = m.month_start

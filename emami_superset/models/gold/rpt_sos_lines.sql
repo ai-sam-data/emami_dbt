@@ -68,8 +68,8 @@ measures AS (
 SELECT
     m.store_id AS store_id,
     m.visit_date AS visit_date,
-    toStartOfMonth(m.visit_date) AS visit_month,
-    formatDateTime(m.visit_date, '%Y-%m') AS month_label,
+    formatDateTime(m.visit_date, '%Y-%m') AS visit_month,
+    formatDateTime(m.visit_date, '%b') AS month_label,
     d.full_date AS calendar_date,
     d.year AS calendar_year,
     d.quarter AS calendar_quarter,

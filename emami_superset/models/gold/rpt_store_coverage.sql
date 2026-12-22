@@ -34,7 +34,8 @@ SELECT
        ========================================================= */
 
     dd.full_date AS visit_date,
-    toStartOfMonth(dd.full_date) AS visit_month,
+    formatDateTime(dd.full_date, '%Y-%m') AS visit_month,
+    formatDateTime(dd.full_date, '%b') AS month_label,
 
     dd.year AS year,
     dd.quarter AS quarter,
