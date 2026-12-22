@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: rpt_sos_final
+    description: >
+      Final Superset-ready Share of Shelf report. One row per store, visit date,
+      and SOS definition, with the updated achieved rule (actual SOS >= target
+      SOS) and store-based compliance for the definition and visit date.
+    columns:
+      - name: store_id
+        description: Store for which the SOS was measured.
+        data_tests:
+          - not_null
+      - name: visit_date
+        description: Calendar date of the measured visit.
+        data_tests:
+          - not_null
+      - name: sos_definition_id
+        description: Share of Shelf definition for the measured category.
+        data_tests:
+          - not_null
+      - name: product_facing
+        description: SUM(child_self_facing), the product's shelf facing.
+        data_tests:
+          - not_null
+      - name: shelf_facing
+        description: Total shelf facing from header_facing (never summed across child rows).
+        data_tests:
+          - not_null
+      - name: actual_sos
+        description: Rounded store/visit/definition actual SOS percentage.
+      - name: target_sos
+        description: Store/visit/definition target SOS percentage.
+      - name: achieved_sos
+        description: 1 when the unrounded actual SOS is >= target SOS, 0 when below target, NULL when not measurable.
+      - name: total_stores
+        description: Distinct stores evaluated for this SOS definition on this visit date.
+        data_tests:
+          - not_null
+      - name: achieved_stores
+        description: Distinct stores with achieved_sos = 1 for this SOS definition on this visit date.
+        data_tests:
+          - not_null
+      - name: compliance_pct
+        description: 100 * achieved_stores / total_stores for this SOS definition on this visit date.
+        data_tests:
+          - not_null

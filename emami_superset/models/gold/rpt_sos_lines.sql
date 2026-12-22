@@ -59,7 +59,7 @@ measures AS (
                     toDecimal256(product_facing, 8),
                     toDecimal256(greatest(ifNull(shelf_facing, 0), 1), 8),
                     8
-                ) * 100 > target_sos
+                ) * 100 >= target_sos
             )
         ) AS achieved_sos
     FROM store_visit_sos

@@ -41,6 +41,7 @@ Stock Details currently uses the `ProductId` already present in `T_StockSingleKP
 
 - `Emami_DashBoard.rpt_sos_lines` - store/date/category actual SOS, target SOS, and achieved flag.
 - `Emami_DashBoard.rpt_sos_monthly` - monthly actual SOS %, target SOS %, compliance counts, and compliance %.
+- `Emami_DashBoard.rpt_sos_final` - final store/date/category SOS report with `actual_sos >= target_sos` achievement and store-based compliance for each definition and visit date.
 - `Emami_DashBoard.rpt_store_coverage` - existing planned/covered/executed coverage rows, filtered to the requested date range.
 - `Emami_DashBoard.fct_stock_details` - observed product IDs and store/visit/product stock facts.
 - `Emami_DashBoard.rpt_paid_visibility` - Superset-ready Paid Visibility report dataset.
